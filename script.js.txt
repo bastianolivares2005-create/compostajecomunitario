@@ -1,0 +1,65 @@
+const CSV_URL = "https://docs.google.com/spreadsheets/d/1f3Jl_d_tPSWszHEGl046PNI77plW_Mg6o7xPONRHUoc/export?format=csv";
+
+(async function loadData() {
+    const response = await fetch(CSV_URL);
+    const data = await response.text();
+
+    const rows = data.split("\n").map(r => r.split(","));
+
+    const headers = rows[0].map(h => h.trim().toLowerCase());
+    const idxKg = headers.indexOf("kg");
+    const idxFecha = headers.indexOf("fecha");
+    const idxTorneo = headers.indexOf("torneo");
+    const idxParticipantes = headers.indexOf("participantes");
+    const idxTipo = headers.indexOf("tipo");
+
+    let totalKg = 0;
+    let torneos = new Set();
+    let participantes = 0;
+
+    let kgPorTorneo = {};
+    let kgPorFecha = {};
+    let kgPorTipo = {};
+
+    rows.slice(1).forEach(r => {
+        const kg = parseFloat(r[idxKg]) || 0;
+        const fecha = r[idxFecha] || "Sin fecha";
+        const torneo = r[idxTorneo] || "Sin torneo";
+        const part = parseInt(r[idxParticipantes]) || 0;
+        const tipo = r[idxTipo] || "No especificado";
+
+        totalKg += kg;
+        torneos.add(torneo);
+        participantes += part;
+
+        kgPorTorneo[torneo] = (kgPorTorneo[torneo] || 0) + kg;
+        kgPorFecha[fecha] = (kgPorFecha[fecha] || 0) + kg;
+        kgPorTipo[tipo] = (kgPorTipo[tipo] || 0) + kg;
+    });
+
+    document.getElementById("totalKg").innerText = totalKg + " kg";
+    document.getElementById("torneos").innerText = torneos.size;
+    document.getElementById("participantes").innerText = participantes;
+
+    const cap = Math.min((totalKg / 300) * 100, 100);
+    document.getElementById("capacidad").innerText = cap.toFixed(1) + "%";
+    document.getElementById("progressBar").style.width = cap + "%";
+
+    drawChart("chartTorneos", kgPorTorneo);
+    drawChart("chartEvolucion", kgPorFecha);
+    drawChart("chartTipos", kgPorTipo);
+})();
+
+function drawChart(canvasId, dataMap) {
+    new Chart(document.getElementById(canvasId), {
+        type: "bar",
+        data: {
+            labels: Object.keys(dataMap),
+            datasets: [{
+                label: "Kg",
+                data: Object.values(dataMap),
+                backgroundColor: "#4e9f47"
+            }]
+        }
+    });
+}

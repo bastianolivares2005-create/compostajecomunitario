@@ -1,0 +1,63 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #eef3eb;
+  color: #333;
+}
+
+.hero {
+  background: linear-gradient(135deg, #7fbf72, #4e9f47);
+  padding: 50px 20px;
+  color: white;
+  text-align: center;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+  padding: 40px;
+}
+
+.stat-card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  text-align: center;
+}
+
+.stat-number {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: #1f5d1f;
+}
+
+.progress-container {
+  width: 100%;
+  height: 12px;
+  background: #cfe6c7;
+  border-radius: 8px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #4fa84f;
+  border-radius: 8px;
+  transition: width 0.8s;
+}
+
+.chart-card {
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  margin-bottom: 40px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+footer {
+  background: #4e9f47;
+  color: white;
+  text-align: center;
+  padding: 15px;

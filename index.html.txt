@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compostaje Comunitario</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header class="hero">
+        <h1>Compostaje Comunitario</h1>
+        <p>Dashboard de seguimiento del proceso de compostaje.</p>
+    </header>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <h3>Residuos Totales</h3>
+            <p id="totalKg" class="stat-number">0 kg</p>
+        </div>
+        <div class="stat-card">
+            <h3>Capacidad Ocupada</h3>
+            <p id="capacidad" class="stat-number">0%</p>
+            <div class="progress-container"><div id="progressBar" class="progress-bar"></div></div>
+        </div>
+        <div class="stat-card">
+            <h3>Torneos</h3>
+            <p id="torneos" class="stat-number">0</p>
+        </div>
+        <div class="stat-card">
+            <h3>Participantes</h3>
+            <p id="participantes" class="stat-number">0</p>
+        </div>
+    </section>
+
+    <section class="charts-section">
+        <h2>Visualización de Datos</h2>
+
+        <div class="chart-card">
+            <h3>Kg por Torneo</h3>
+            <canvas id="chartTorneos"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Evolución Diaria</h3>
+            <canvas id="chartEvolucion"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Tipos de Residuos</h3>
+            <canvas id="chartTipos"></canvas>
+        </div>
+    </section>
+
+    <footer>
+        <p>Proyecto Compostaje Comunitario 2025</p>
+    </footer>
+
+    <script src="assets/script.js"></script>
+</body>
+</html>
